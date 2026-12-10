@@ -15,6 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316191E'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12 18.5h8' fill='none' stroke='%23FAFAF7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>(function(){var r=document.documentElement;try{if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){r.classList.add('anim')}}catch(e){}})();</script>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url("assets/fonts/bricolage-grotesque.woff2") format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/hanken-grotesk.woff2") format("woff2")}
@@ -921,6 +923,36 @@ html.covered{overflow:hidden}
 .gal figcaption b{display:block;font:500 .66rem var(--mono);color:var(--plan);margin-bottom:4px}
 @media (hover:hover){.gal figure:hover img{transform:translateY(-5px) rotate(-.8deg)}.gal figure:nth-child(2):hover img{transform:translateY(-5px) rotate(.8deg)}}
 @media (max-width:1040px){.gal{--cw:46%}}
+/* ---- phones ---- */
+/* readable labels: nothing below 11px on a small screen, upright or sideways */
+@media (max-width:760px),(orientation:landscape) and (max-height:520px){
+  .tag small,.win-bar,.tree li small,.bub small,.mapviz>span,.grade small,.role small,.lv li,.rcard dt,.rows li,.node,.etag,.src li,.facts dt,.when,.spot-live,.kg-step p,.todo .win-bar span{font-size:11px}
+  .rows li i{font-size:10px}
+  .scr,.scr.big{font-size:10px}
+}
+/* touch screens: bigger hit areas, same look */
+@media (pointer:coarse){
+  .more{position:relative}
+  .more::before{content:"";position:absolute;inset:-9px -6px}
+  .brand,.links a,.mail a{padding-block:8px}
+  .links{gap:4px 26px}
+  .car-dots{gap:14px}
+  .car-dots button::after{inset:-18px -10px}
+  .kg-replay{padding:12px 16px}
+}
+/* phones held sideways: wide but short, so the hero gets smaller and the scroll hint steps aside */
+@media (orientation:landscape) and (max-height:520px){
+  .hero{padding:calc(var(--bar) + 18px) 0 32px}
+  .hero h1{font-size:clamp(1.7rem,4.2vw,2.5rem);margin-top:14px}
+  :root[data-mode="dev"] .hero h1{font-size:clamp(1.2rem,3vw,1.8rem)}
+  .lede{margin-top:12px;font-size:1rem}
+  .cta{margin-top:16px}
+  .portrait{width:min(100%,250px)}
+  .hint{display:none}
+  .sec{padding:48px 0}
+  .stage-text{position:static}
+}
+
 /* latest launch: one wide card above the project row */
 .spot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:32px;padding:clamp(12px,1.6vw,18px);box-shadow:var(--shadow);margin-bottom:clamp(28px,5vh,44px)}
 .spot-pic{position:relative;display:block;align-self:stretch;min-height:260px;border-radius:22px;overflow:hidden;background:var(--soft)}
@@ -988,7 +1020,7 @@ html.covered{overflow:hidden}
             <a style="--n:2" href="#flow" class="glowy"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 3a2 2 0 1 0 .01 0M15 8a2 2 0 1 0 .01 0M5 13a2 2 0 1 0 .01 0M7 5.2c3.6.1 5.6 1 6.4 3M13.4 11.8c-.8 2-2.8 3-6.4 3.1"/></svg></span><span class="tx"><b>How I work</b><small>From raw data to a grounded answer</small></span></a>
           </div>
         </div>
-        <a class="mp-feat" href="#about"><img src="assets/aditya-danube.webp" alt=""><span><b>An ML engineer who shows his work</b><small>Read the overview</small></span></a>
+        <a class="mp-feat" href="#about"><img src="assets/aditya-danube.webp" alt="" loading="lazy" decoding="async"><span><b>An ML engineer who shows his work</b><small>Read the overview</small></span></a>
       </section>
       <section class="mp" id="m-work" data-title="Experience">
         <div class="mp-cols">
@@ -1022,7 +1054,7 @@ html.covered{overflow:hidden}
             <a style="--n:7" href="#p-ims" class="glowy"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5ZM3 6.5 10 10l7-3.5M10 10v7"/></svg></span><span class="tx"><b>AutoParts Inventory System</b><small>Java, MySQL, triggers</small></span></a>
           </div>
         </div>
-        <a class="mp-feat" href="#bahnatlas"><img src="assets/bahnatlas-map.webp" alt=""><span><b>Bahn-Atlas: every train in Germany, live</b><small>Latest launch</small></span></a>
+        <a class="mp-feat" href="#bahnatlas"><img src="assets/bahnatlas-map-800.webp" alt="" loading="lazy" decoding="async"><span><b>Bahn-Atlas: every train in Germany, live</b><small>Latest launch</small></span></a>
       </section>
       <section class="mp" id="m-contact" data-title="Contact">
         <div class="mp-cols">
@@ -1103,7 +1135,7 @@ html.covered{overflow:hidden}
         <p>During my degree I worked remotely at Skyrise Education, predicting which students would enrol or drop out. Since then I've built churn-prediction models on the behaviour of more than 250,000 members at Leejam Sports in Riyadh (94% of the high-risk members we targeted stayed), and added AI features and chatbots to enterprise apps on Azure at Accenture. Now I'm doing my M.Sc. in Software Technology at HFT Stuttgart, and on the side I build things people use. The latest is <a href="#bahnatlas">Bahn-Atlas</a>, a live 3D map of every train in Germany that tells you whether you'll make your change.</p>
       </div>
       <figure data-r="up" style="--d:1">
-        <img src="assets/aditya-budapest.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya in a striped blue shirt leaning on a stone wall by the Danube, with the Hungarian Parliament behind him">
+        <img src="assets/aditya-budapest.webp" srcset="assets/aditya-budapest-480.webp 480w, assets/aditya-budapest-640.webp 640w, assets/aditya-budapest.webp 800w" sizes="(max-width:760px) 260px, 360px" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya in a striped blue shirt leaning on a stone wall by the Danube, with the Hungarian Parliament behind him">
         <figcaption>Testing on out-of-distribution data.</figcaption>
       </figure>
     </div>
@@ -1284,7 +1316,7 @@ html.covered{overflow:hidden}
       <p class="sub" data-dev="1 launch + 8 items, newest first">My latest launch, then eight more projects, newest first.</p>
     </header>
     <article class="spot" id="bahnatlas" data-repo="bahn-atlas-info" data-r="up">
-      <a class="spot-pic" href="https://bahnatlas.org" target="_blank" rel="noopener"><img src="assets/bahnatlas-map.webp" width="1400" height="821" loading="lazy" decoding="async" alt="Bahn-Atlas live map of Berlin with more than 6,000 trains, trams and buses, each late one marked with its delay in minutes"><span class="spot-live">live at bahnatlas.org</span></a>
+      <a class="spot-pic" href="https://bahnatlas.org" target="_blank" rel="noopener"><img src="assets/bahnatlas-map.webp" srcset="assets/bahnatlas-map-800.webp 800w, assets/bahnatlas-map.webp 1400w" sizes="(max-width:760px) calc(100vw - 64px), 560px" width="1400" height="821" loading="lazy" decoding="async" alt="Bahn-Atlas live map of Berlin with more than 6,000 trains, trams and buses, each late one marked with its delay in minutes"><span class="spot-live">live at bahnatlas.org</span></a>
       <div class="spot-tx">
         <p class="lbl"><span><b>latest launch</b> since November 2026</span><span class="chip ok">Live</span></p>
         <h3>Bahn-Atlas: every train in Germany, live in 3D</h3>
@@ -1596,7 +1628,7 @@ html.covered{overflow:hidden}
       </header>
       <div class="kg" id="kg">
         <svg class="kg-lines" aria-hidden="true"></svg>
-        <p class="me"><img src="assets/aditya-avatar.webp" width="224" height="224" alt=""><span><b>Aditya Ghatage</b><span>Model: 1 × Aditya</span></span></p>
+        <p class="me"><img src="assets/aditya-avatar.webp" width="224" height="224" alt="" loading="lazy" decoding="async"><span><b>Aditya Ghatage</b><span>Model: 1 × Aditya</span></span></p>
         <section class="br br-pm l up" style="--c:#F0B429" aria-label="Machine learning">
           <span class="rel" aria-hidden="true">trains with</span>
           <button class="hub" type="button">Machine learning</button>
@@ -1640,9 +1672,9 @@ html.covered{overflow:hidden}
     </header>
     <div class="car" data-car data-r="up">
       <div class="car-track gal">
-        <figure><img src="assets/aditya-airport.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya sitting by an airport window at sunset, suitcase beside him"><figcaption><b>transfer learning</b>Between countries. The weights came along.</figcaption></figure>
-        <figure><img src="assets/aditya-night.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya standing in a lamp-lit old-town street at night"><figcaption><b>low-light conditions</b>After dark. Still detected, still smiling.</figcaption></figure>
-        <figure><img src="assets/aditya-field.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya standing in a wide green field under a cloudy sky"><figcaption><b>unsupervised</b>A big field and no labels. Very relaxing.</figcaption></figure>
+        <figure><img src="assets/aditya-airport.webp" srcset="assets/aditya-airport-480.webp 480w, assets/aditya-airport-640.webp 640w, assets/aditya-airport.webp 800w" sizes="(max-width:700px) 78vw, (max-width:1040px) 46vw, 362px" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya sitting by an airport window at sunset, suitcase beside him"><figcaption><b>transfer learning</b>Between countries. The weights came along.</figcaption></figure>
+        <figure><img src="assets/aditya-night.webp" srcset="assets/aditya-night-480.webp 480w, assets/aditya-night-640.webp 640w, assets/aditya-night.webp 800w" sizes="(max-width:700px) 78vw, (max-width:1040px) 46vw, 362px" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya standing in a lamp-lit old-town street at night"><figcaption><b>low-light conditions</b>After dark. Still detected, still smiling.</figcaption></figure>
+        <figure><img src="assets/aditya-field.webp" srcset="assets/aditya-field-480.webp 480w, assets/aditya-field-640.webp 640w, assets/aditya-field.webp 800w" sizes="(max-width:700px) 78vw, (max-width:1040px) 46vw, 362px" width="800" height="1000" loading="lazy" decoding="async" alt="Aditya standing in a wide green field under a cloudy sky"><figcaption><b>unsupervised</b>A big field and no labels. Very relaxing.</figcaption></figure>
       </div>
       <div class="car-dots"></div>
     </div>
@@ -1742,13 +1774,20 @@ html.covered{overflow:hidden}
   }
   var saved=null;try{saved=localStorage.getItem('ag-mode')}catch(e){}
   if(saved==='dev')setMode('dev');
+  /* animated swap; a second swap before the first one ends just skips the animation, so the promises are quietened */
   function vt(kind,fn){
-    if(anim&&document.startViewTransition){root.dataset.vt=kind;document.startViewTransition(fn)}else fn();
+    if(!anim||!document.startViewTransition){fn();return}
+    root.dataset.vt=kind;
+    var t=document.startViewTransition(fn);
+    ['ready','finished','updateCallbackDone'].forEach(function(k){if(t&&t[k]&&t[k].catch)t[k].catch(function(){})});
   }
+  /* the wanted view is tracked here, not read from the page, so fast double clicks always land on the right one */
+  var wantMode=root.dataset.mode==='dev'?'dev':'pm';
   sw.addEventListener('click',function(){
     var r=sw.getBoundingClientRect();
     root.style.setProperty('--vx',(r.left+r.width/2)+'px');root.style.setProperty('--vy',(r.top+r.height/2)+'px');
-    var next=root.dataset.mode==='dev'?'pm':'dev';
+    wantMode=wantMode==='dev'?'pm':'dev';
+    var next=wantMode;
     vt('wipe',function(){setMode(next)});
   });
 
