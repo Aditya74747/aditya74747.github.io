@@ -16,9 +16,11 @@ results and an honest list of limitations. This site does the same for me.
 - **How I work:** raw data in, a grounded answer with a source out (the dots dodge your cursor)
 - **In numbers:** four figures, each with its source
 - **Work delivered:** Leejam Sports, Accenture and Skyrise Education
-- **Projects:** MCP Agent Database, a privacy-first RAG assistant, a legal
-  contract analysis AI and an AutoParts inventory system, with a scroll chapter where the agent
-  stops and asks for approval
+- **Projects:** a spotlight on my latest launch, [Bahn-Atlas](https://bahnatlas.org), then every
+  project newest first: DeployPilot, Claris & Claus, Kilowise, the LoRaWAN Gateway Planner, the
+  Legal Contract Analysis AI, the AutoParts inventory system, the MCP Agent Database and a
+  privacy-first RAG assistant, plus any new GitHub repo. A scroll chapter shows the agent stopping
+  to ask for approval
 - **Research and recognition:** registered software copyright, co-authored paper, M.Sc.
 - **Feature set:** my skills, which start as unlabelled dots and cluster themselves into five branches
 - **Off duty:** three photos outside the lab, captioned like test results
@@ -62,7 +64,8 @@ python -m http.server 8000
   gets a card automatically. All cards, hand-made and automatic, are sorted newest first by the
   date the repo was created on GitHub (a hand-made card names its repo in `data-repo`). The card uses the
   repo's description, topics, language and website. To keep a repo off the site, add the topic
-  `hide-from-portfolio` to it on GitHub. The hand-made cards are listed in `SKIP` in `index.html`.
+  `hide-from-portfolio` to it on GitHub. A repo that has a hand-made card (any
+  element with `data-repo`, including the Bahn-Atlas spotlight) never gets a second, automatic one.
 
 ## Credits
 
